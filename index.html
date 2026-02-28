@@ -1,0 +1,162 @@
+<h1 style="text-align:center;">Dreamverse State</h1>
+<h2 style="text-align:center;">February 28, 2026</h2>
+<div style="padding: 80px;"><html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 750px;
+                 background-color: #2b252f;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "red", "font": {"color": "white"}, "id": "car", "label": "car", "shape": "dot", "title": "car"}, {"color": "red", "font": {"color": "white"}, "id": "door", "label": "door", "shape": "dot", "title": "door"}, {"color": "red", "font": {"color": "white"}, "id": "night", "label": "night", "shape": "dot", "title": "night"}, {"color": "red", "font": {"color": "white"}, "id": "school", "label": "school", "shape": "dot", "title": "school"}, {"color": "red", "font": {"color": "white"}, "id": "house", "label": "house", "shape": "dot", "title": "house"}, {"color": "red", "font": {"color": "white"}, "id": "vulnerability", "label": "vulnerability", "shape": "dot", "title": "vulnerability"}, {"color": "purple", "font": {"color": "white"}, "id": "transition change", "label": "transition change", "shape": "dot", "title": "transition change"}, {"color": "purple", "font": {"color": "white"}, "id": "transition", "label": "transition", "shape": "dot", "title": "transition"}, {"color": "purple", "font": {"color": "white"}, "id": "road", "label": "road", "shape": "dot", "title": "road"}, {"color": "purple", "font": {"color": "white"}, "id": "loss control", "label": "loss control", "shape": "dot", "title": "loss control"}, {"color": "purple", "font": {"color": "white"}, "id": "money", "label": "money", "shape": "dot", "title": "money"}, {"color": "red", "font": {"color": "white"}, "id": "water", "label": "water", "shape": "dot", "title": "water"}, {"color": "red", "font": {"color": "white"}, "id": "responsibility", "label": "responsibility", "shape": "dot", "title": "responsibility"}, {"color": "purple", "font": {"color": "white"}, "id": "child", "label": "child", "shape": "dot", "title": "child"}, {"color": "purple", "font": {"color": "white"}, "id": "crying", "label": "crying", "shape": "dot", "title": "crying"}, {"color": "purple", "font": {"color": "white"}, "id": "police", "label": "police", "shape": "dot", "title": "police"}, {"color": "red", "font": {"color": "white"}, "id": "boundaries", "label": "boundaries", "shape": "dot", "title": "boundaries"}, {"color": "purple", "font": {"color": "white"}, "id": "sky", "label": "sky", "shape": "dot", "title": "sky"}, {"color": "purple", "font": {"color": "white"}, "id": "window", "label": "window", "shape": "dot", "title": "window"}, {"color": "purple", "font": {"color": "white"}, "id": "family dynamics", "label": "family dynamics", "shape": "dot", "title": "family dynamics"}, {"color": "purple", "font": {"color": "white"}, "id": "baby", "label": "baby", "shape": "dot", "title": "baby"}, {"color": "purple", "font": {"color": "white"}, "id": "stairs", "label": "stairs", "shape": "dot", "title": "stairs"}, {"color": "purple", "font": {"color": "white"}, "id": "dog", "label": "dog", "shape": "dot", "title": "dog"}, {"color": "purple", "font": {"color": "white"}, "id": "nostalgia", "label": "nostalgia", "shape": "dot", "title": "nostalgia"}, {"color": "purple", "font": {"color": "white"}, "id": "emotional overwhelm", "label": "emotional overwhelm", "shape": "dot", "title": "emotional overwhelm"}, {"color": "purple", "font": {"color": "white"}, "id": "ocean", "label": "ocean", "shape": "dot", "title": "ocean"}, {"color": "purple", "font": {"color": "white"}, "id": "shoes", "label": "shoes", "shape": "dot", "title": "shoes"}, {"color": "purple", "font": {"color": "white"}, "id": "flying", "label": "flying", "shape": "dot", "title": "flying"}, {"color": "purple", "font": {"color": "white"}, "id": "renewal", "label": "renewal", "shape": "dot", "title": "renewal"}, {"color": "purple", "font": {"color": "white"}, "id": "transformation", "label": "transformation", "shape": "dot", "title": "transformation"}, {"color": "purple", "font": {"color": "white"}, "id": "selfdiscovery", "label": "selfdiscovery", "shape": "dot", "title": "selfdiscovery"}, {"color": "purple", "font": {"color": "white"}, "id": "seeking support", "label": "seeking support", "shape": "dot", "title": "seeking support"}, {"color": "purple", "font": {"color": "white"}, "id": "city", "label": "city", "shape": "dot", "title": "city"}, {"color": "purple", "font": {"color": "white"}, "id": "family relationships", "label": "family relationships", "shape": "dot", "title": "family relationships"}, {"color": "purple", "font": {"color": "white"}, "id": "protection", "label": "protection", "shape": "dot", "title": "protection"}, {"color": "purple", "font": {"color": "white"}, "id": "fear judgment", "label": "fear judgment", "shape": "dot", "title": "fear judgment"}, {"color": "purple", "font": {"color": "white"}, "id": "cat", "label": "cat", "shape": "dot", "title": "cat"}, {"color": "purple", "font": {"color": "white"}, "id": "isolation", "label": "isolation", "shape": "dot", "title": "isolation"}, {"color": "red", "font": {"color": "white"}, "id": "anxiety", "label": "anxiety", "shape": "dot", "title": "anxiety"}, {"color": "purple", "font": {"color": "white"}, "id": "trust", "label": "trust", "shape": "dot", "title": "trust"}, {"color": "purple", "font": {"color": "white"}, "id": "new beginnings", "label": "new beginnings", "shape": "dot", "title": "new beginnings"}, {"color": "purple", "font": {"color": "white"}, "id": "nurturing", "label": "nurturing", "shape": "dot", "title": "nurturing"}, {"color": "purple", "font": {"color": "white"}, "id": "betrayal", "label": "betrayal", "shape": "dot", "title": "betrayal"}, {"color": "purple", "font": {"color": "white"}, "id": "loss", "label": "loss", "shape": "dot", "title": "loss"}, {"color": "purple", "font": {"color": "white"}, "id": "creativity", "label": "creativity", "shape": "dot", "title": "creativity"}, {"color": "purple", "font": {"color": "white"}, "id": "personal growth", "label": "personal growth", "shape": "dot", "title": "personal growth"}, {"color": "purple", "font": {"color": "white"}, "id": "intimacy", "label": "intimacy", "shape": "dot", "title": "intimacy"}, {"color": "purple", "font": {"color": "white"}, "id": "exposure", "label": "exposure", "shape": "dot", "title": "exposure"}, {"color": "purple", "font": {"color": "white"}, "id": "acceptance", "label": "acceptance", "shape": "dot", "title": "acceptance"}, {"color": "purple", "font": {"color": "white"}, "id": "identity", "label": "identity", "shape": "dot", "title": "identity"}, {"color": "purple", "font": {"color": "white"}, "id": "selfworth", "label": "selfworth", "shape": "dot", "title": "selfworth"}, {"color": "purple", "font": {"color": "white"}, "id": "recognition", "label": "recognition", "shape": "dot", "title": "recognition"}, {"color": "purple", "font": {"color": "white"}, "id": "change", "label": "change", "shape": "dot", "title": "change"}, {"color": "purple", "font": {"color": "white"}, "id": "snake", "label": "snake", "shape": "dot", "title": "snake"}]);
+                  edges = new vis.DataSet([{"from": "car", "to": "door", "value": 14}, {"from": "car", "to": "night", "value": 6}, {"from": "car", "to": "school", "value": 9}, {"from": "car", "to": "house", "value": 28}, {"from": "car", "to": "vulnerability", "value": 10}, {"from": "car", "to": "transition change", "value": 5}, {"from": "car", "to": "transition", "value": 6}, {"from": "car", "to": "road", "value": 9}, {"from": "car", "to": "loss control", "value": 7}, {"from": "car", "to": "money", "value": 6}, {"from": "car", "to": "water", "value": 11}, {"from": "car", "to": "responsibility", "value": 6}, {"from": "car", "to": "child", "value": 5}, {"from": "door", "to": "night", "value": 11}, {"from": "door", "to": "school", "value": 11}, {"from": "door", "to": "house", "value": 34}, {"from": "door", "to": "responsibility", "value": 7}, {"from": "door", "to": "crying", "value": 6}, {"from": "door", "to": "police", "value": 5}, {"from": "door", "to": "boundaries", "value": 8}, {"from": "door", "to": "sky", "value": 5}, {"from": "door", "to": "window", "value": 9}, {"from": "door", "to": "vulnerability", "value": 12}, {"from": "door", "to": "family dynamics", "value": 6}, {"from": "door", "to": "baby", "value": 6}, {"from": "door", "to": "child", "value": 9}, {"from": "door", "to": "stairs", "value": 5}, {"from": "door", "to": "water", "value": 8}, {"from": "door", "to": "dog", "value": 6}, {"from": "night", "to": "school", "value": 8}, {"from": "night", "to": "house", "value": 15}, {"from": "night", "to": "responsibility", "value": 5}, {"from": "night", "to": "water", "value": 7}, {"from": "night", "to": "vulnerability", "value": 5}, {"from": "school", "to": "responsibility", "value": 6}, {"from": "school", "to": "house", "value": 16}, {"from": "school", "to": "nostalgia", "value": 7}, {"from": "house", "to": "water", "value": 18}, {"from": "house", "to": "window", "value": 10}, {"from": "house", "to": "dog", "value": 12}, {"from": "house", "to": "police", "value": 8}, {"from": "house", "to": "sky", "value": 7}, {"from": "house", "to": "transition change", "value": 6}, {"from": "house", "to": "transition", "value": 7}, {"from": "house", "to": "baby", "value": 15}, {"from": "house", "to": "road", "value": 13}, {"from": "house", "to": "stairs", "value": 6}, {"from": "house", "to": "selfdiscovery", "value": 7}, {"from": "house", "to": "vulnerability", "value": 14}, {"from": "house", "to": "seeking support", "value": 7}, {"from": "house", "to": "crying", "value": 6}, {"from": "house", "to": "boundaries", "value": 12}, {"from": "house", "to": "city", "value": 12}, {"from": "house", "to": "family dynamics", "value": 7}, {"from": "house", "to": "family relationships", "value": 9}, {"from": "house", "to": "protection", "value": 8}, {"from": "house", "to": "transformation", "value": 5}, {"from": "house", "to": "responsibility", "value": 11}, {"from": "house", "to": "fear judgment", "value": 7}, {"from": "house", "to": "cat", "value": 6}, {"from": "house", "to": "money", "value": 10}, {"from": "house", "to": "nostalgia", "value": 10}, {"from": "house", "to": "isolation", "value": 5}, {"from": "house", "to": "anxiety", "value": 7}, {"from": "house", "to": "trust", "value": 5}, {"from": "house", "to": "child", "value": 11}, {"from": "vulnerability", "to": "water", "value": 10}, {"from": "vulnerability", "to": "window", "value": 5}, {"from": "vulnerability", "to": "anxiety", "value": 16}, {"from": "vulnerability", "to": "loss control", "value": 12}, {"from": "vulnerability", "to": "responsibility", "value": 9}, {"from": "vulnerability", "to": "dog", "value": 5}, {"from": "vulnerability", "to": "crying", "value": 5}, {"from": "vulnerability", "to": "protection", "value": 7}, {"from": "vulnerability", "to": "boundaries", "value": 12}, {"from": "vulnerability", "to": "fear judgment", "value": 6}, {"from": "vulnerability", "to": "intimacy", "value": 6}, {"from": "vulnerability", "to": "exposure", "value": 6}, {"from": "vulnerability", "to": "trust", "value": 7}, {"from": "vulnerability", "to": "acceptance", "value": 5}, {"from": "vulnerability", "to": "identity", "value": 7}, {"from": "transition", "to": "identity", "value": 5}, {"from": "transition", "to": "change", "value": 5}, {"from": "road", "to": "water", "value": 6}, {"from": "loss control", "to": "anxiety", "value": 7}, {"from": "water", "to": "emotional overwhelm", "value": 8}, {"from": "water", "to": "ocean", "value": 5}, {"from": "water", "to": "shoes", "value": 5}, {"from": "water", "to": "stairs", "value": 5}, {"from": "water", "to": "responsibility", "value": 6}, {"from": "water", "to": "flying", "value": 5}, {"from": "water", "to": "boundaries", "value": 5}, {"from": "responsibility", "to": "anxiety", "value": 7}, {"from": "responsibility", "to": "family dynamics", "value": 6}, {"from": "responsibility", "to": "baby", "value": 12}, {"from": "responsibility", "to": "protection", "value": 6}, {"from": "responsibility", "to": "boundaries", "value": 5}, {"from": "child", "to": "baby", "value": 5}, {"from": "child", "to": "crying", "value": 6}, {"from": "boundaries", "to": "identity", "value": 5}, {"from": "boundaries", "to": "trust", "value": 6}, {"from": "baby", "to": "new beginnings", "value": 10}, {"from": "renewal", "to": "transformation", "value": 5}, {"from": "transformation", "to": "personal growth", "value": 8}, {"from": "transformation", "to": "snake", "value": 6}, {"from": "fear judgment", "to": "anxiety", "value": 5}, {"from": "anxiety", "to": "loss", "value": 5}, {"from": "trust", "to": "betrayal", "value": 5}, {"from": "trust", "to": "intimacy", "value": 5}, {"from": "new beginnings", "to": "nurturing", "value": 5}, {"from": "creativity", "to": "personal growth", "value": 5}, {"from": "identity", "to": "change", "value": 6}, {"from": "selfworth", "to": "recognition", "value": 5}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html></div><h1 style="text-align:center;"> </h1>
+<h2 style="text-align:center;">Shared Themes</h2>
+<div style="text-align:center;"><img src="wordcloud_themes.png" alt="Word Cloud Themes" style="width:80%;margin-top:20px;"></div>
+<h1 style="text-align:center;"> </h1>
+<h2 style="text-align:center;">Shared Symbols</h2>
+<div style="text-align:center;"><img src="wordcloud_symbols.png" alt="Word Cloud Symbols" style="width:80%;margin-top:20px;"></div>
